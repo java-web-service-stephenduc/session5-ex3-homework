@@ -1,0 +1,133 @@
+# Bài tập 2: Thiết kế REST API hệ thống mượn sách
+
+# I. Mục tiêu
+
+Thiết kế các endpoint RESTful cho chức năng quản lý Sách (Book) và Thẻ mượn (Loan).
+
+## Thông tin dữ liệu
+
+### Book
+
+* `id`
+* `title`
+* `author`
+* `year`
+* `quantity`
+
+### Loan
+
+* `id`
+* `bookId`
+* `borrowerName`
+* `borrowDate`
+* `returnDate`
+
+---
+
+# II. Thiết kế REST API
+
+| Chức năng                           | Method | URL                 | Query params (nếu có)        | Status thành công | Status lỗi (ví dụ) |
+| ----------------------------------- | ------ | ------------------- | ---------------------------- | ----------------- | ------------------ |
+| Lấy danh sách sách                  | GET    | `/books`            | `page=1&limit=10&author=...` | `200 OK`          | `400 Bad Request`  |
+| Lấy chi tiết một sách               | GET    | `/books/{id}`       | Không                        | `200 OK`          | `404 Not Found`    |
+| Thêm sách mới                       | POST   | `/books`            | Không                        | `201 Created`     | `400 Bad Request`  |
+| Cập nhật toàn bộ thông tin sách     | PUT    | `/books/{id}`       | Không                        | `200 OK`          | `404 Not Found`    |
+| Cập nhật số lượng sách (1 trường)   | PATCH  | `/books/{id}`       | Không                        | `200 OK`          | `400 Bad Request`  |
+| Xóa sách                            | DELETE | `/books/{id}`       | Không                        | `204 No Content`  | `404 Not Found`    |
+| Lấy danh sách thẻ mượn của một sách | GET    | `/books/{id}/loans` | `page=1&limit=5`             | `200 OK`          | `404 Not Found`    |
+| Lấy danh sách tất cả thẻ mượn       | GET    | `/loans`            | `borrowerName=...`           | `200 OK`          | `400 Bad Request`  |
+| Tạo thẻ mượn mới                    | POST   | `/loans`            | Không                        | `201 Created`     | `400 Bad Request`  |
+| Lấy chi tiết một thẻ mượn           | GET    | `/loans/{id}`       | Không                        | `200 OK`          | `404 Not Found`    |
+| Trả sách (cập nhật ngày trả)        | PATCH  | `/loans/{id}`       | Không                        | `200 OK`          | `404 Not Found`    |
+| Xóa thẻ mượn                        | DELETE | `/loans/{id}`       | Không                        | `204 No Content`  | `404 Not Found`    |
+
+---
+
+# III. Ví dụ Request API
+
+## 1. Lấy tất cả sách của tác giả Nguyễn Nhật Ánh
+
+```http id="q89l1e"
+GET /books?author=Nguyễn Nhật Ánh
+```
+
+---
+
+## 2. Thêm sách mới
+
+```http id="s4k1ma"
+POST /books
+```
+
+Body:
+
+```json id="0jynsu"
+{
+  "title": "Mắt Biếc",
+  "author": "Nguyễn Nhật Ánh",
+  "year": 1990,
+  "quantity": 20
+}
+```
+
+---
+
+## 3. Cập nhật số lượng sách
+
+```http id="svm0r7"
+PATCH /books/1
+```
+
+Body:
+
+```json id="ww9l0f"
+{
+  "quantity": 15
+}
+```
+
+---
+
+## 4. Tạo thẻ mượn mới
+
+```http id="rr5qpd"
+POST /loans
+```
+
+Body:
+
+```json id="9k43we"
+{
+  "bookId": 1,
+  "borrowerName": "Nguyễn Văn A",
+  "borrowDate": "2026-05-28"
+}
+```
+
+---
+
+## 5. Trả sách
+
+```http id="7hmyf7"
+PATCH /loans/5
+```
+
+Body:
+
+```json id="d90u2s"
+{
+  "returnDate": "2026-06-05"
+}
+```
+
+---
+
+# IV. Giải thích ngắn gọn
+
+* `GET` dùng để lấy dữ liệu.
+* `POST` dùng để tạo dữ liệu mới.
+* `PUT` dùng để cập nhật toàn bộ tài nguyên.
+* `PATCH` dùng để cập nhật một phần dữ liệu.
+* `DELETE` dùng để xóa dữ liệu.
+
+Thiết kế RESTful giúp API rõ ràng, dễ bảo trì và dễ mở rộng hơn trong các hệ thống thực tế.
